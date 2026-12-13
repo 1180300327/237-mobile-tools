@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#083f36">
+<!--
+MIT License
+
+Copyright (c) 2026 237 Mobile Tools contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>双联开单 · 写真背胶</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#232622;--sub:#635f56;--line:#dddacf;--paper:#fffefa;--blue:#1a51bb;--orange:#b54015;--pale:#f8f6ee;--mint:#29664a;--sv: max(14px,env(safe-area-inset-bottom));font:15px/1.55 "PingFang SC","Noto Sans SC","Microsoft YaHei",Arial,sans-serif;color:var(--ink);background:#f4f2eb}body{margin:0;padding:0;background:radial-gradient(#55533513 .95px,transparent 1px) 0 0 / 16px 16px;min-height:100vh}button,input,select,textarea{font:inherit;color:inherit;min-width:0}button,a,summary,select{cursor:pointer;-webkit-tap-highlight-color:transparent}button{background:transparent;border:1px solid transparent;border-radius:10px;padding:10px 14px;font-weight:650;line-height:1.45;transition:background .15s,box-shadow .15s}button:disabled{cursor:default;opacity:.44}button:not(:disabled):active{transform:translateY(1px)}button:focus-visible,summary:focus-visible{outline:3px solid #74a0ff;outline-offset:2px}button:hover:not(:disabled){background:#2326220b}.ink,.ink:hover:not(:disabled){background:var(--ink);color:white}.ink:hover:not(:disabled){background:#43463e}b,strong{font-weight:750}h1,h2,h3,p{margin:0}p,small,.small{color:var(--sub)}small,.small{font-size:13px}svg{display:block;flex:none}header{background:#fffefaeb;border-bottom:1px solid #2d2c281c}.wrap{max-width:1184px;padding:0 30px;margin:auto}.bar,.row,.split,.buttons,.brand,.legend,.tools,.note,.tabs,.result,.calc,.head,.line{display:flex;align-items:center;gap:10px}.split,.bar,.head{justify-content:space-between}.bar{min-height:82px}.brand{gap:13px}.brand svg{width:42px;height:42px}.brand h1{font-size:23px;line-height:1.25;letter-spacing:.04em}.brand small{display:block;letter-spacing:.09em;font-size:12px;margin-top:1px}.solid{background:var(--paper);border-color:#d5d2c7}.lite{padding:7px 10px;font-size:14px;font-weight:600}.under{font-weight:650;text-underline-offset:4px;text-decoration:underline;padding:6px 0}.num,input,select{font-variant-numeric:tabular-nums}button.nowrap,.nowrap{white-space:nowrap}.tag{font-size:12px;border-radius:5px;display:inline-block;line-height:1.58;padding:2px 7px;letter-spacing:.045em;font-weight:650;color:#675738;background:#eee5ca}.tag.ready{background:#e1eee3;color:#2b6141}.hero{margin:25px auto 21px}.hero .row{gap:12px}.hero h2{font-size:26px;letter-spacing:-.03em}.hero p{margin-top:4px;line-height:1.6;font-size:14px}.hero .example{background:#fffefa;box-shadow:0 1px 2px #211a1211;border:1px solid #c7c4b9;font-size:14px;display:flex;gap:9px;align-items:center}.hero .example:before{content:'↺';font:700 20px/1 Arial;color:var(--blue)}.example:not(.back):before{content:'↗'}.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:26px}.ticket,.editor{background:var(--paper);border:1px solid #dedbd1;box-shadow:0 3px 8px #3f321406;border-radius:16px}.editor{min-width:0;overflow:hidden}.head{font-size:14px;flex-wrap:wrap;padding:15px 21px;border-bottom:1px solid var(--line)}.head h2,.title{font-size:18px}.head .buttons{gap:4px}.form{padding:0 22px}.item{border-bottom:1px dashed #d8d4c8;padding:16px 0 14px}.item:last-child{border-bottom:0}.item input,.item select{height:42px;padding:7px 9px}.details{display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) minmax(69px,.89fr) minmax(55px,.7fr) minmax(71px,.95fr);align-items:end;gap:9px}.info{padding:0 0 9px;gap:10px}.info input.kind{flex:1 1 90px;max-width:55%;border:1px solid transparent;border-bottom-color:#d5d2c7;border-radius:0;background:none;height:32px;padding:1px 2px;font-weight:700;font-size:16px}.info input.kind:focus{border-radius:5px}.seq{display:inline-grid;place-items:center;background:var(--ink);color:#fff;width:24px;height:24px;border-radius:6px;font:650 13px Arial;flex:none}.shape{width:30px;height:28px;display:flex;align-items:center;justify-content:center}.shape i{display:block;border:1.5px solid #898873;background:repeating-linear-gradient(-45deg,#dedac9 0 1.5px,transparent 1.5px 4px);border-radius:1px}.fee{font:bold 18px/1.2 Arial,sans-serif;margin-left:auto;white-space:nowrap}.remove{font-size:20px;line-height:1;padding:4px 7px;color:#807d72}.remove:hover:not(:disabled){color:#b02a00}.lab,label{display:block;color:var(--sub);font-size:13px;line-height:1.35}input,select,textarea{display:block;border:1px solid #d9d6ca;border-radius:8px;background:#fbfaf5;color:var(--ink);font-size:16px;padding:10px 11px;width:100%;outline:none;line-height:1.35}select{padding-right:1px!important}label>input,label>select,label>textarea{margin-top:5px}input:focus,select:focus,textarea:focus,.info input.kind:focus{background:white;border-color:var(--blue);box-shadow:0 0 0 3px #1a51bb1f}.cross{align-self:end;line-height:42px;text-align:center;color:#787367}.hint{font-size:13px;color:#6a665b;margin-top:8px;min-height:18px}.bad,.hint.bad,.bad small{color:#ac2e13}.hint.bad{font-weight:700}.badfield{border-color:#d44e23!important;background:#fff3ef!important}.changed{transition:background .22s;background:#ffedc7!important}.new{border-top:1px solid #ebe8e1;margin:0;padding:6px 14px 8px;gap:6px}.new button{font-size:14px}.new .add{color:var(--blue)}.new .undo{margin-left:auto;color:#625c50}.notes{border-top:1px solid #dbd7c9;background:#f8f7f1;padding:12px 22px 16px}.notes summary{font-size:14px;font-weight:650}.notes p{font-size:13px;margin-top:8px}.notes summary::marker{color:#948e7c}.results{min-width:0;position:sticky;top:12px}.tabs{gap:12px;align-items:stretch;margin-bottom:13px}.tabs button{padding:14px 16px 13px;text-align:left;border-radius:13px;flex:1;position:relative;overflow:hidden;border:1px solid #c8d2eb;background:#eaf0ff;color:#174595;min-height:105px}.tabs button.orange{border-color:#ecc7b5;background:#ffebdc;color:#913713}.tabs b,.tabs small{display:block}.tabs b{font:700 28px/1.35 Arial,"Microsoft YaHei",sans-serif;letter-spacing:-.03em}.tabs small{color:inherit;font-size:13px;font-weight:500}.tabs button .row{font-size:14px;justify-content:space-between;margin-bottom:5px}.tabs button .row:after{content:'↗';font:600 17px/1 Arial}.tabs button.active,.tabs button:hover{color:#fff;background:#1a51bb;border-color:#1a51bb}.tabs button.orange.active,.tabs button.orange:hover{color:white;background:#b94012;border-color:#b94012}.tabs button.active .row:after{content:'✓'}.ticket{position:relative;overflow:hidden;border-radius:12px;padding:0;border-color:#dad7cc;box-shadow:0 4px 20px #483e2510}.ticket>button{display:block;padding:0;width:100%;border:none;border-radius:0}.ticket img,.modalImage{display:block;width:100%;height:auto}.ticket #noResult{padding:28px 18px;font-size:15px}.more{display:grid;grid-template-columns:auto 1fr auto;gap:7px;margin-top:12px}.more button{font-size:15px}.foot{margin:24px 2px 0;padding:0 0 30px;color:#746e61;font-size:13px}.foot button{color:#454139;font-weight:600}.foot .id{font:12px/1.3 Arial;letter-spacing:.06em}.actionBlue,.actionBlue:hover:not(:disabled){color:white;background:var(--blue)}.actionOrange,.actionOrange:hover:not(:disabled){color:white;background:#b54015}.actionBlue:hover:not(:disabled),.actionOrange:hover:not(:disabled){filter:brightness(.93)}dialog{border:1px solid #c8c4b5;background:var(--paper);color:var(--ink);padding:0;border-radius:18px;max-width:min(calc(100% - 24px),520px);width:100%;max-height:90vh;max-height:90dvh;box-shadow:0 20px 80px #15100940;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#161b21a8;backdrop-filter:blur(3px)}dialog h2{font-size:20px}dialog .pane{padding:16px 22px 22px}dialog .close{font-size:23px;line-height:1;padding:5px 9px}.pane p{font-size:14px;line-height:1.75;margin-bottom:15px}.pane .grp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pane label{margin:11px 0 8px}.pane .grp label{margin:6px 0}.pane input,.pane select{height:44px}.pane .primary{width:100%;margin-top:12px}.pane .check{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.5;margin-top:14px;color:#463e31}.check input{width:17px;height:17px;flex:none;margin:3px 0 0;accent-color:var(--ink)}.pane pre{font:14px/1.7 "Microsoft YaHei",sans-serif;white-space:pre-wrap;color:#554d3d;background:#f1eee4;padding:11px;border-radius:10px}.pane textarea{resize:vertical;min-height:125px}.pane .errors{white-space:pre-wrap;margin:8px 0 0}.stamp{background:#e7edfb;color:var(--blue);border-radius:6px;padding:4px 8px;font-weight:700;display:inline-block;font-size:12px}.orange .stamp{color:#a5360f;background:#ffe7d6}#sheet .head,#sheet .sheetfoot{position:sticky;background:var(--paper);z-index:1}#sheet .head{top:0;padding:12px 15px}#sheet .sheetfoot{bottom:0;padding:12px 14px;border-top:1px solid var(--line)}#sheet .sheetfoot .more{margin:0}#sheet .sheetfoot small{display:block;text-align:center;margin:7px 0 0}#toast{position:fixed;bottom:calc(52px + var(--sv));left:50%;transform:translateX(-50%);z-index:4;max-width:88%;width:max-content;padding:11px 18px;background:#202421f5;color:white;border-radius:11px;box-shadow:0 4px 19px #0002;pointer-events:none;font-size:14px}.mini,.p-only{display:none}.smallhint{font-size:13px;text-align:center;margin-top:10px}.brand small{letter-spacing:.04em}.delta{display:inline-block;color:#88421c;font-weight:600}.sectionBox{padding:11px 13px;background:#f2efe6;border-radius:10px;margin-top:10px;font-size:14px}.brand div{min-width:0}button[hidden],[hidden]{display:none!important}
+@media(max-width:1000px){.wrap{padding:0 20px}.grid{gap:16px;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}.form{padding:0 16px}.details{gap:6px}.tabs{gap:8px}.tabs b{font-size:24px}.tabs button{padding:12px}.more button{padding:11px 8px;font-size:14px}.item input,.item select{padding:7px 6px}.more{gap:5px}.head{padding:13px 16px}.info{gap:7px}}
+@media(max-width:820px){.wrap{max-width:610px;padding:0 15px}.bar{min-height:68px}.brand{gap:9px}.brand h1{font-size:19px}.brand small{font-size:11px}.brand svg{width:34px;height:34px}.tools{gap:3px}.tools button{font-size:13px;padding:10px 9px}.hero{flex-wrap:wrap;gap:9px;margin:18px auto 13px}.hero h2{font-size:21px}.hero p{font-size:13px}.hero .example{padding:7px 10px;font-size:13px}.grid{display:flex;flex-direction:column;gap:14px}.results,.editor{width:100%}.results{order:-1;position:static}.results .ticket,.results .more,.results .smallhint{display:none}.tabs{margin:0;gap:9px}.tabs button,.tabs button:hover{padding:11px 13px;min-height:98px}.tabs button .row{font-size:13px;margin-bottom:4px}.tabs b{font-size:24px}.tabs small{font-size:12px}.tabs button.active .row:after{content:'↗'}.tabs button.blue{color:white;background:var(--blue);border-color:var(--blue)}.tabs button.orange{color:white;background:var(--orange);border-color:var(--orange)}.head .title{font-size:16px}.head{padding:11px 13px}.head .lite{padding:6px 7px;font-size:13px}.details{gap:6px;grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) minmax(56px,.83fr) minmax(44px,.66fr) minmax(65px,1fr)}.details label{font-size:12px}.details input,.details select{font-size:16px;padding:7px 4px;text-align:center}.details select{padding-left:0}.form{padding:0 13px}.info .fee{font-size:17px}.info .kind{max-width:48%}.item{padding:15px 0 12px}.hint{font-size:12px}.mini{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:2;gap:8px;background:#fffefaef;border-top:1px solid #dfdacf;backdrop-filter:blur(10px);padding:9px 14px var(--sv)}.mini button{flex:1;padding:11px 4px;font-size:15px}.foot{padding:0 0 calc(77px + var(--sv));margin:12px auto 0;font-size:12px}.foot .id{display:none}.notes{padding:12px 14px}.new{padding:8px 6px}.new button{font-size:13px}.pane .grp{gap:9px}#toast{bottom:calc(76px + var(--sv))}#sheet .sheetfoot .more button{font-size:14px}.hero .row{gap:8px}.head .buttons{gap:1px}.pane .grp label{font-size:13px}}
+@media(max-width:390px){.wrap{padding:0 11px}.tools button{padding:8px 6px}.brand h1{font-size:18px}.details{gap:4px;grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr) 55px minmax(37px,.66fr) minmax(58px,1fr)}.tabs button{padding:10px}.tabs b{font-size:22px}.tabs small{font-size:11.5px}.hero .row h2{font-size:19px}.shape{display:none}.form{padding:0 10px}.info input.kind{max-width:44%}.more button{font-size:13px;padding:9px 5px}.pane{padding:13px}.bar{gap:3px}}
+@media(max-width:359px){.details{display:flex;flex-wrap:wrap;gap:6px}.details label{width:25%}.details label:nth-last-child(-n+2){width:42%}.head{padding:10px}.fee{font-size:15px}.tabs button .row{font-size:12px}.tabs b{font-size:20px}.brand small{display:none}.brand svg{display:none}}
+@media print{@page{margin:8mm;size:A4 portrait}body>*{display:none!important}body>.p-only{display:block!important;text-align:center}body,html{margin:0;background:#fff}dialog[open],dialog::backdrop{display:none!important}.p-only img{max-width:185mm;max-height:273mm} }
+#hold{padding:0;box-shadow:none;background:#fffefa;border:none;position:fixed;inset:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0;overflow:auto;margin:auto}
+#hold[open]{display:flex;align-items:safe center;justify-content:center}
+#hold::backdrop{background:#fffefa}#hold img{display:block;width:100%;height:auto;max-width:610px;object-fit:contain;cursor:zoom-out}
+#hold #howshot{position:fixed;bottom:6%;left:50%;transform:translateX(-50%);background:#181b1bf0;border-radius:12px;padding:11px 15px;color:#fff;max-width:92%;font-size:14px;width:max-content;text-align:center;pointer-events:none;white-space:pre-wrap}
+#sheet .sheetfoot .more{grid-template-columns:1fr 1.26fr .72fr}
+@media(max-width:820px){#sheet .sheetfoot .more{display:flex;gap:6px}#sheet .sheetfoot .more button{flex:1;min-width:0;padding:10px 2px;font-size:14px}#sheet .sheetfoot .more [data-do="print"]{display:none}#sheet .sheetfoot .more [data-do="save"]{display:none}#sheet .sheetfoot .more [data-do="capture"]{flex:1.15}#sheet .sheetfoot{padding:10px}#sheet .sheetfoot small{font-size:12px}#sheet .sheetfoot .more button#sendpic{padding:10px 5px}.hold-big{touch-action:pan-y}.mobileonly{display:block!important}}
+@media(min-width:821px){.mobileonly{display:none!important}}
+/* Handheld demo and single-file export */
+:root{--ink:#0c302b;--paper:#fffefa;--mint:#095d43;background:#f4f6f1}
+body{background:none}header{background:#fffefa}
+.hero{padding:22px 24px;border-radius:19px;background:#083f36;color:#fffdf5;gap:15px;margin:18px auto}
+.hero .row{flex-wrap:wrap;gap:8px}.hero h2{font-weight:800;letter-spacing:0}.hero p{color:#dcf5d9;font-size:15px;line-height:1.55}
+.hero .example,.hero .example:hover:not(:disabled){box-shadow:none;background:#daff65;border-color:transparent;color:#102d24;min-height:46px;justify-content:center;font-size:16px;flex:none}
+.hero .example:before{color:inherit}.hero .back,.hero .back:hover:not(:disabled){background:#dcf5d9}
+.hero .tag{background:#ffffff21;color:#fffdf5;border:1px solid #ffffff3b;white-space:nowrap}
+.tabs b{font-family:Arial,"Microsoft YaHei","Noto Sans SC",sans-serif}
+.tabs .measure{font-size:clamp(21px,2.05vw,27px)}
+#privacy{font-size:13px;padding:9px 20px;background:#eef4eb;color:#34574a;line-height:1.45}
+.foot{flex-wrap:wrap;gap:8px}.foot #getcopy{margin:0 6px}.foot .under{padding:8px 0}
+.foot .id{font-size:12px;color:#746e61}
+#assist ol{margin:12px 0;padding-left:1.4em}#assist li{margin-bottom:10px}
+#assist p{margin:12px 0;color:#4b635c}#assist .data{padding:12px;background:#f2f6f2;border-radius:9px}
+#guide{color:#07523d;text-decoration:underline;text-underline-offset:3px}
+#statusMsg{font-size:14px}
+#assist .pane{padding-bottom:18px}
+#copyStatus{margin:0}
+#shopline,#planEx,#statusMsg{overflow-wrap:anywhere}
+#setup .check{align-items:flex-start}
+#shopError:not(:empty){background:#fae8df;padding:8px 10px;border-radius:8px}
+#setup #plan{width:100%}
+@media(max-width:920px){.hero h2{font-size:23px}.hero .example{font-size:15px}}
+@media(max-width:820px){.hero{gap:11px;padding:15px 16px;margin:13px 0;border-radius:16px}
+.hero h2{font-size:clamp(17px,5.3vw,23px);font-weight:800}.hero>div{width:100%}.hero p{font-size:14px}
+.hero .example{width:100%;min-height:43px;font-size:16px}
+.tabs button,.tabs button:hover{min-height:100px;border-radius:14px}
+.tabs .measure{font-size:clamp(21px,6.2vw,28px)}.tabs .row{font-weight:700}.tabs button .row{font-size:14px}
+#privacy{padding:7px 13px;font-size:12px}.mini button{min-height:46px}
+.form input,.form select,.pane input,.pane select{min-height:41px}
+#guide{padding-left:0}.foot{line-height:1.65}
+.tools button,.head button,.add{min-height:38px}
+.mini{background:#fffefa}
+}
+@media(max-width:380px){.hero{padding:12px}.hero h2{font-size:17px}.hero p{font-size:13px}.hero .tag{font-size:11px}.tabs button,.tabs button:hover{padding:9px;min-height:93px}.tabs button .row{font-size:13px}.tabs small{font-size:11px}.tabs .measure{font-size:21px}.tabs button #wtext{letter-spacing:-.4px}.bar{gap:2px}.tools .lite{padding:5px}.hero .row{gap:6px}.head .row{gap:4px}.tabs .row{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:359px){.bar{min-height:52px}.hero .row{flex-wrap:wrap;gap:3px}.hero h2{font-size:16px;letter-spacing:-.3px}.hero{margin:9px auto;gap:7px}.hero .example{font-size:15px}.hero p{font-size:12px}.hero .tag{padding:1px 4px}.grid{gap:9px}.head{padding:7px 10px}.item{padding:9px 0}.details{display:grid;grid-template-columns:1fr 9px 1fr 52px 42px 58px;gap:3px}.details label,.details label:nth-last-child(-n+2){width:auto;min-width:0}.details span{display:inline}.details input,.details select{font-size:14px;padding:3px 1px}.form{padding:0 9px}.tabs button,.tabs button:hover{min-height:81px}.tabs .row{font-size:13px}}
+@media print{#assist,nav.mini{display:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#ee642d" d="M18 4h23v29l-5-3-4 3-4-3-5 3-5-3Z"/><path fill="#174fb9" stroke="#fffefa" stroke-width="2" d="M2 10h28v32l-5-3-5 3-5-3-4 3-5-3-4 3Z"/><path d="M8 18h16M8 24h11M8 30h8" stroke="white" stroke-width="2.6" /></svg><div><h1>双联开单</h1><small>写真背胶 · 卷材</small></div></div>
+<div class="tools"><button class="lite" id="settings">店名与价格</button><button class="ink" id="fresh">开新单</button></div></div></header>
+<main class="wrap">
+<section class="split hero"><div><div class="row"><h2 id="heading">填一遍，出两张单</h2><span id="mode" class="tag">模拟单</span></div><p id="shopline">蓝单给客户核价，橙单给师傅制作。</p></div><button id="try" class="example">试改第一款高度到 90 厘米</button></section>
+<div class="grid">
+<section class="editor"><div class="head"><div class="row"><h2 class="title">开单明细</h2><small id="summary"></small></div><div class="buttons"><button id="paste" class="lite solid">粘贴清单</button><button id="undo" class="lite" disabled>撤销</button></div></div>
+<p id="privacy"></p><div id="items" class="form"></div>
+<div class="split new"><button id="add" class="add">＋ 加一款</button><button id="copylast" class="lite">复制上一款</button><button id="resetDemo" class="undo">还原示例</button></div>
+<div class="notes"><details id="explanation"><summary id="how">本单怎么算</summary><p id="rules"></p><p>宽在前，高在后。出单统一用毫米。只算写真背胶和所选覆膜，设计、配送、安装另计。需要整板、拼接、分切或其他工序的单，请单独核价。</p></details></div></section>
+<section class="results" aria-label="两张单据">
+<div class="tabs"><button class="blue active" data-kind="client"><span class="row">客户报价单</span><b id="total">—</b><small id="ctext">查看报价</small></button><button class="orange" data-kind="worker"><span class="row">师傅制作单</span><b id="cut">—</b><small id="wtext">只看制作要求</small></button></div>
+<div class="ticket"><button id="enlarge" aria-label="放大当前单据"><img id="preview" alt="当前单据预览"></button><p hidden id="noResult" class="bad"></p></div>
+<div class="more" id="actions"><button class="solid" data-do="text">复制文字</button><button class="actionBlue" data-do="save">保存报价图</button><button class="solid" data-do="print">打印</button></div><p class="smallhint" id="advice">点单据可放大，核对后自行转发。</p></section></div>
+<footer class="split foot"><div><button class="lite" id="guide">使用说明与离线版</button>本机处理，关页清空明细。<button id="getcopy" class="under">存一份本店开单页</button></div><span class="id" id="version"></span></footer></main>
+<nav class="mini"><button data-kind="client" class="actionBlue">查看客户报价</button><button class="actionOrange" data-kind="worker">查看师傅单</button></nav>
+<dialog id="assist"><div class="head"><h2>第一次用</h2><button data-close class="close" aria-label="关闭帮助">×</button></div>
+<div class="pane">
+<ol><li><b>先试一笔。</b>模拟单里点「试改」，看客户总价和师傅第一款的尺寸。两张图要分别核对、保存、发送。已经发出的旧图不会自动变。</li>
+<li><b>按店规开单。</b>点右上角「开新单」。填店名和两种含膜售价，选定每张的算法。用两笔结过账的旧单试算，核对无误再给客户报价。整板、拼版、安装费请单独核价。</li>
+<li><b>留好能重复用的文件。</b>在「店名与价格」下载空白页。文件含店名、店价和计费规则，不带订单。自己保存，别当报价图发给客户。浏览器若只显示源码，换系统浏览器或电脑打开。</li>
+<li><b>存图。</b>手机点蓝色或橙色单据，再选「全屏截单」。等待提示消失后截屏，长单需长截屏。电脑可以保存图片或打印。关页和刷新都会清空明细。</li></ol>
+<p>本页不上传表单，不需要安装、不索要密码。分享前检查款名、版本号和收件人。请勿填写客户姓名、电话或地址。</p>
+<div class="data"><b>排查信息</b><p id="statusMsg"></p><button id="copyStatus" class="solid">复制上面的内容</button></div>
+<p class="small">可把这段信息给协助者，不含店名、单价、订单或设备编号。</p>
+<button id="blankDemo" class="primary ink">下载通用版，留着离线用</button>
+<p class="small">仅含虚构样例。双联开单 1.0 · MIT 开源</p></div></dialog>
+<dialog id="sheet"><div class="head"><h2 id="stitle">客户报价单</h2><button aria-label="关闭单据" class="close" data-close>×</button></div><img alt="实际生成的单据，可长按保存" id="big" class="modalImage"><div class="sheetfoot"><div class="more"><button class="solid" data-do="text">复制文字</button><button data-do="save" class="actionBlue">保存报价图</button><button class="solid" data-do="print">打印</button><button class="mobileonly solid" id="sendpic" data-do="pic">复制图片</button><button class="mobileonly actionBlue" data-do="capture">全屏截单</button></div><small id="snote">也可以长按上图保存</small></div></dialog>
+<dialog id="hold" aria-label="单据全屏模式，点图片返回"><img class="hold-big" alt="可截屏的单据" id="bare"><div id="howshot">截屏留图 · 点一下返回</div></dialog>
+<dialog id="setup"><div class="head"><h2 id="setupTitle">按店里的规矩开单</h2><button data-close class="close" aria-label="关闭设置">×</button></div><div class="pane">
+<p id="setupHint">填本店对客的含膜单价。单价随膜型选取，按单张计，再乘张数。</p>
+<label>店名（会出现在两张单上）<input id="store" placeholder="如 好印图文" autocomplete="off"></label>
+<div class="grp"><label>哑膜每平方米（元）<input id="matte" inputmode="decimal" placeholder="填店内售价" autocomplete="off"></label><label>亮膜每平方米（元）<input id="gloss" inputmode="decimal" placeholder="填店内售价" autocomplete="off"></label></div>
+<label>每张怎么算<select id="plan"><option value="" disabled>请选择本店的计费方式</option><option value="real">按实际面积</option><option value="half">每张最低 0.5 ㎡</option><option value="one">每张最低 1 ㎡</option><option value="tier">每张分档收 0.5 ㎡、1 ㎡，再往上按实算</option></select></label>
+<div id="planEx" class="sectionBox"></div>
+<label class="check" id="confirmline"><input type="checkbox" id="confirmrates"><span>我核过上面的店规和售价。开始新单时清空当前明细。</span></label>
+<p class="errors bad" role="alert" id="shopError"></p>
+<button class="primary ink" id="okShop">按本店价格开新单</button>
+<button class="primary solid" id="cleanCopy">下载配好价格的空白开单页</button>
+<p style="margin:10px 0 0" class="small">下载后打开就能接下一单。文件只带店名和价格设置，留在店里使用，不发给客户。</p></div></dialog>
+<dialog id="pasteDlg"><div class="head"><h2 id="pasteTitle">粘贴清单</h2><button data-close class="close" aria-label="关闭粘贴">×</button></div><div class="pane">
+<p>一款一行，按示例顺序写。先写款名，再写宽和高，带上单位、张数和膜型。可直接粘贴表格的多行。款名会印在两张单上，别夹价格和联系方式。只接写真背胶，最多 8 款。</p>
+<pre>开业海报 60×80cm 2张 哑膜
+价目表 1000×700mm 1张 亮膜
+橱窗贴 1.2×1m 1张 哑膜</pre>
+<label>粘贴后先检查，任何一行有疑问都不会改动原单。<textarea id="list" rows="4" placeholder="款名 宽×高单位 数量 膜型"></textarea></label><p class="errors bad" role="alert" id="pasteError"></p>
+<button class="ink primary" id="importLines">核对并替换明细</button><button id="tryText" class="solid primary">填入上方示例</button></div></dialog>
+<dialog id="info"><div class="head"><h2 id="infoTitle"></h2><button data-close aria-label="取消" class="close">×</button></div><div class="pane"><p id="infoText"></p><textarea id="fallback" rows="9" readonly hidden></textarea><button class="primary ink" id="accept">确定</button><button class="primary solid" data-close>返回</button></div></dialog>
+<div id="toast" role="status" hidden></div><div class="p-only"><img id="pimage" alt="打印单据"></div>
+<script type="application/json" id="preconfigured">null</script>
+<script>
+'use strict';
+
+
+const Desk=(()=>{
+const films=['哑膜','亮膜'];
+const units={mm:1,cm:10,m:1000}, planNames={real:'按实做面积',half:'单张至少 0.5 ㎡',one:'单张至少 1 ㎡',tier:'单张 0.5 / 1 ㎡ 分档'};
+const planText={real:'每张按实际面积计费。',half:'每张不足 0.5 ㎡ 按 0.5 ㎡ 收，其余按实际面积。',one:'每张不足 1 ㎡ 按 1 ㎡ 收，其余按实际面积。',tier:'单张不超过 0.5 ㎡ 收 0.5 ㎡，超过 0.5 至 1 ㎡ 收 1 ㎡，超过 1 ㎡ 按实算。'};
+const sample='开业海报 60×80cm 2张 哑膜\n价目表 1000×700mm 1张 亮膜\n橱窗贴 1.2×1m 1张 哑膜';
+function money(c,full=false){return (Number(c)/100).toFixed(2).replace(full?/^$/ :/\.00$/,'')}
+function area(mm2){return (mm2/1e6).toFixed(6).replace(/\.?0+$/,'')}
+function tidy(a){return String(a??'').normalize('NFKC').replace(/[\u00a0\u3000]/g,' ').trim()}
+function validName(raw,max=16){
+ const n=tidy(raw);
+ if(/\d{9}/.test(n.replace(/[\s()+._·-]/g,'')))return false;
+ if(!n||Array.from(n).length>max || !/^[\u3400-\u9fffA-Za-z0-9 ()_+.\-·]+$/u.test(n))return false;
+ return !/[\d.]\s*[元块圆毛角分万]|[¥￥$]|价格|售价|[预定订押现]金|[尾头全首]款|[已待实应预]?[收付]\s*\d|[加送运工材人工安装急]费|每平|每张|每米|每个|[收售付报合总单批折结原出]价|实付|一口价|[共合总]计\s*\d|包税|包工|RMB|CNY|元\s*[/每]|单价|成本|底价|报价|含税|利润|收款|电话|微信|折扣|\d{9,}|(?:(?:哑|亮|亚|光)膜|[mM厘毫]米)$|(?:\d\s*(?:[xX*×])\s*\d)/.test(n)
+}
+function goodTitle(name){return validName(name)&&!/(?:整板|按板|板材|KT板|雪弗|亚克力|展板|泡沫板|免漆板|喷绘布|条幅|不覆膜|不[要过]膜|不[用要]覆膜|无膜|包安装|需安装|双面|拼接|PVC板|铝塑板|灯布)/i.test(tidy(name))}
+function checkShop(name,matte,gloss,plan){
+ if(!validName(name,20))throw Error('请写 1 至 20 字的店名，不附电话或价格。');
+ let rates=[matte,gloss].map(s=>{s=tidy(s); if(!/^(?:0|[1-9]\d{0,3})(?:[.]\d{1,2})?$/.test(s)||+s<=0)throw Error('两种含膜售价都要填。每平方米 0.01 至 9999.99 元，最多两位小数。');return Math.round(Number(s)*100)});
+ if(!Object.hasOwn(planNames,plan))throw Error('请先选计价办法。');
+ return {name:tidy(name),rates,plan};
+}
+function fromPreset(p){
+ if(!p||!Array.isArray(p.rates)||p.rates.length!==2||p.rates.some(v=>!Number.isSafeInteger(v)))throw Error('本店价格读不全，请使用原始开单页重新设置。');
+ return checkShop(p.name,money(p.rates[0],true),money(p.rates[1],true),p.plan);
+}
+const demoShop=checkShop('拐角图文','40','40','tier');
+function mm(val,unit){
+ const v=tidy(val);if(!Object.hasOwn(units,unit))throw Error('请注明尺寸单位，毫米、厘米或米。');
+ if(!/^\d{1,6}(?:\.\d{1,4})?$/.test(v))throw Error('请填完整的宽和高，只写正数。');
+ const a=Number(v)*units[unit];if(a<1||a>10000||Math.abs(a-Math.round(a))>0.000001)throw Error('单边换算后应为整毫米，范围 1 至 10000 毫米。');
+ return Math.round(a);
+}
+function charged(a,plan){
+ if(plan==='tier')return a<=500000?500000:Math.max(1000000,a);
+ if(plan==='real')return a;if(plan==='half')return Math.max(500000,a);if(plan==='one')return Math.max(1000000,a);
+ throw Error('请检查计价规则。')
+}
+function row(r,s){
+ const name=tidy(r.name);
+ if(!name)throw Error('请填款名，方便师傅对文件。');
+ if(!goodTitle(name))throw Error('只写背胶款名，最多16字。别写电话或价格，整板和拼接另核。');
+ const w=mm(r.w,r.unit),h=mm(r.h,r.unit),q=tidy(r.q),fi=films.indexOf(r.film);
+ if(!/^[1-9]\d{0,2}$/.test(q))throw Error('张数填 1 到 999 的整数。');
+ if(fi<0)throw Error('请核实哑膜或亮膜。');
+ const a=w*h,n=+q,chargedOne=charged(a,s.plan),rate=s.rates[fi];
+ const subtotal=Number((BigInt(chargedOne)*BigInt(n)*BigInt(rate)+500000n)/1000000n);
+ return {name,w,h,film:r.film,n,a,actual:a*n,billed:chargedOne*n,chargedOne,rate,subtotal};
+}
+function collect(items,s){
+ let seen=new Set(),qty=0,total=0,actual=0,billed=0;
+ if(!items.length||items.length>8)throw Error('一单请填 1 至 8 款。');
+ const rows=items.map(r=>{try{const f=row(r,s);const id=f.name.replaceAll(' ','').toLowerCase();if(seen.has(id))throw Error('款名重复，请加上区分标记后再开单。');
+ seen.add(id);qty+=f.n;total+=f.subtotal;actual+=f.actual;billed+=f.billed;return f;}catch(e){return {bad:e.message}}});
+ const invalid=rows.some(r=>r.bad);
+ return {rows,invalid,...(invalid?{}:{qty,total,actual,billed})};
+}
+function parseOne(txt){
+ const initial=tidy(txt);
+ if(/\d\s*[,，]\s*\d/.test(initial))throw Error('数字间有逗号，单位或小数不明。请写成 1200mm 或 1.2m。');
+ if(/\d[.]\s+\d|\d\s+[.]\d/.test(initial))throw Error('数字中有空格，请写成连续数字。');
+ let x=initial.replace(/\t+/g,' ').replace(/[，,]/g,' ').replace(/\s+/g,' ');
+ let m=x.match(/^(.+?)\s+(\d+(?:\.\d+)?)\s*(mm|cm|m|毫米|公厘|厘米|公分|米)?\s*(?:[xX*×✕]|\s)\s*(\d+(?:\.\d+)?)\s*(mm|cm|m|毫米|公厘|厘米|公分|米)?\s+(\d+)\s*张?\s*(哑膜|亮膜|亚膜|光膜)$/i);
+ if(!m)throw Error('按“款名 60×80cm 2张 哑膜”填写，不夹其他说明。');
+ let [,name,w,uw,h,uh,q,film]=m;
+ if(/(?:^|\s)\d+(?:\.\d+)?$/.test(name)&&/\s/.test(name))throw Error('款名末尾有单独的数字，可能是断开的尺寸。请合并款号或写完整宽度。');
+ if(!uh)throw Error('高后面缺单位。例 60×80厘米。');
+ const unitOf=q=>({毫米:"mm",公厘:"mm",厘米:"cm",公分:"cm",米:"m"})[q]||q.toLowerCase();
+ if(uw&&unitOf(uw)!==unitOf(uh))throw Error('同一款的宽高单位不一致，请先统一。');
+ return {name:tidy(name),w,h,unit:unitOf(uh),q,film:({亚膜:'哑膜',光膜:'亮膜'})[film]||film};
+}
+function parse(txt,s){
+ const lines=String(txt).split(/\r\n?|\n/).map(tidy).filter(Boolean);
+ if(lines.length===0||lines.length>8)throw Error('一单需有 1 至 8 行有效明细。');
+ const errors=[];
+ const raw=lines.map((x,i)=>{try{return parseOne(x)}catch(e){errors.push('第 '+(i+1)+' 行 · '+e.message);return null}});
+ if(errors.length)throw Error(errors.join('\n'));
+ const check=collect(raw,s);check.rows.forEach((r,i)=>{if(r.bad)errors.push('第 '+(i+1)+' 行 · '+r.bad)});
+ if(errors.length)throw Error(errors.join('\n'));
+ return raw;
+}
+function hash(str){let v=2166136261;for(let i=0;i<str.length;i++){v^=str.charCodeAt(i);v=Math.imul(v,16777619)}return (v>>>0).toString(36).toUpperCase().padStart(7,'0')}
+function compile(items,s,key,demo){
+ const all=collect(items,s);if(all.invalid)return all;
+ const code=key+' · '+hash(JSON.stringify([s,all.rows,demo]));
+ const base={shop:s.name,demo,code,qty:all.qty};
+ const production={...base,role:'worker',rows:all.rows.map(({name,w,h,n,film})=>({name,w,h,n,film})),actual:all.actual};
+ const quotation={...base,role:'client',rows:all.rows,total:all.total,billed:all.billed,plan:s.plan};
+ return {...all,production,quotation,code};
+}
+function asText(v){
+ const w=v.role==='worker';
+ let lines=[(v.demo?'【模拟单】':'')+v.shop+' · '+(w?'制作单':'报价单'),v.code,'写真背胶 | '+v.rows.length+'款 '+v.qty+'张'];
+ v.rows.forEach((r,i)=>{lines.push((i+1)+'. '+r.name+'　'+r.w+'×'+r.h+' mm　'+r.film+' × '+r.n+' 张');if(!w)lines.push('计费 '+area(r.billed)+' ㎡ × '+money(r.rate)+' 元/㎡ = '+money(r.subtotal,true)+' 元')});
+ if(w)lines.push('实做 '+area(v.actual)+' ㎡','按成品宽 × 高核实原稿、张数与膜型，再制作。');
+ else lines.push('合计 '+money(v.total,true)+' 元',planText[v.plan],'含所选覆膜，设计、配送、安装另计。');
+ return lines.join('\n')
+}
+return {films,planNames,planText,sample,demoShop,checkShop,fromPreset,mm,area,money,collect,parse,compile,asText,charged};
+})();
+if(typeof module!=='undefined') module.exports=Desk;
+
+
+function slip(v){
+ const W=1080, worker=v.role==='worker',dy=worker?173:175,start=338,H=start+v.rows.length*dy+(worker?212:285);
+ const can=document.createElement('canvas');can.width=W;can.height=H;const c=can.getContext('2d'),ink='#202322',sub='#58594f',accent=worker?'#b33a0f':'#174dbb',tint=worker?'#ffeadb':'#eaf1ff',white='#fffefa';
+ function rect(x,y,w,h,color,rad=0){c.fillStyle=color;c.beginPath();if(rad>0&&c.roundRect)c.roundRect(x,y,w,h,rad);else c.rect(x,y,w,h);c.fill()}
+ function line(x,y,x1,y1,dash=[],color='#c6c6ba',lw=2){c.save();c.strokeStyle=color;c.lineWidth=lw;c.setLineDash(dash);c.beginPath();c.moveTo(x,y);c.lineTo(x1,y1);c.stroke();c.restore()}
+ function text(s,x,y,sz,wt=500,color=ink,align='left',max=990){c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';c.font=wt+' '+sz+'px Arial,"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif';c.fillText(s,x,y,max)}
+ rect(0,0,W,H,white);
+ rect(0,0,W,16,accent);rect(0,16,W,175,tint);
+ for(let j=0;j<7;j++)line(925+j*25,16,827+j*25,191,[],worker?'#ffd9c1':'#dce8ff',8);
+ text(v.shop,56,63,33,700,accent,'left',665);
+ text(worker?'制作单':'报价单',52,135,68,800,ink);
+ if(v.demo){rect(824,54,201,72,accent,14);text('模拟单',924,90,36,700,'white','center')}
+ else{text(worker?'制作联':'客户联',1023,90,38,700,accent,'right')}
+ text(v.code,55,235,30,600,sub,'left',580);text('写真背胶    '+v.rows.length+' 款 / '+v.qty+' 张',1027,235,31,700,ink,'right',420);
+ line(52,270,1028,270,[],ink,4);
+ text(worker?'按此制作 · 宽 × 高（毫米）':'成品尺寸 · 宽 × 高（毫米）',55,308,29,600,sub);
+ text(worker?'覆膜 / 张数':'小计（元）',1024,308,29,600,sub,'right');
+ v.rows.forEach((r,i)=>{
+   let y=start+dy*i;
+   line(54,y,1026,y,[10,9]);rect(54,y+25,48,46,tint,8);text((i+1).toString().padStart(2,'0'),78,y+49,26,700,accent,'center');
+   text(r.name,119,y+46,38,650,ink,'left',worker?747:662);
+   if(worker){
+     const k=70/Math.max(r.w,r.h),sw=Math.max(4,k*r.w),sh=Math.max(4,k*r.h);
+     rect(89-sw/2,y+119-sh/2,sw,sh,tint);c.strokeStyle=accent;c.lineWidth=2;c.strokeRect(89-sw/2,y+119-sh/2,sw,sh);
+     text(r.w+' × '+r.h,146,y+119,56,750,ink,'left',530);
+     rect(753,y+89,122,62,tint,12);text(r.film,814,y+121,34,750,accent,'center');
+     text(r.n+' 张',1025,y+121,42,750,ink,'right',130);
+     rect(978,y+22,45,45,ink,6);rect(981,y+25,39,39,white,4);
+   }else{
+     text(Desk.money(r.subtotal,true),1025,y+47,46,750,ink,'right',245);
+     text(r.w+' × '+r.h+'    /    '+r.film+'    /    '+r.n+' 张',118,y+98,32,600,ink);
+     text('计费 '+Desk.area(r.chargedOne)+' ㎡/张 × '+r.n+' 张 × '+Desk.money(r.rate)+' 元/㎡',118,y+143,30,500,sub,'left',890);
+   }
+ });
+ let y=start+v.rows.length*dy;
+ line(54,y,1026,y,[],ink,4);
+ if(worker){
+   text('实做 '+Desk.area(v.actual)+' ㎡',56,y+61,40,700,accent,'left',670);text('共 '+v.qty+' 张',1025,y+61,48,750,ink,'right',315);
+   rect(54,y+108,972,70,tint,10);text('制作前请对照原稿，核实尺寸、膜型和张数。',78,y+144,32,650,accent,'left',934);
+ }else{
+   text('合计',54,y+69,43,750,ink);text('计费 '+Desk.area(v.billed)+' ㎡',178,y+71,31,600,sub,'left',350);
+   text('¥ '+Desk.money(v.total,true),1024,y+69,69,800,accent,'right',467);
+   line(54,y+128,1025,y+128,[8,9]);
+   if(v.plan==='tier'){
+     text('每张分档计费 · 0.5 ㎡ 以内收 0.5 ㎡，超过 0.5 至 1 ㎡ 收 1 ㎡。',55,y+166,29,600,sub,'left',963);
+     text('超过 1 ㎡ 按实算。每款先算到分，汇总后报价。',55,y+206,28,500,sub);
+   }else{text(Desk.planText[v.plan],55,y+167,30,600,sub);text('每款先算到分，汇总后报价。',55,y+206,28,500,sub)}
+   text('含所选覆膜，设计、配送、安装另计。',55,y+245,28,500,sub);
+ }
+ return can.toDataURL('image/png')
+}
+
+
+window.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id),qa=s=>Array.from(document.querySelectorAll(s));
+const source='<!doctype html>\n'+document.documentElement.outerHTML;
+const saved=$('preconfigured').textContent;
+const isMobile=()=>matchMedia('(max-width:820px)').matches;
+let preset=null,presetBad=false;
+try{if(saved.trim()!=='null')preset=Desk.fromPreset(JSON.parse(saved))}catch(e){presetBad=true}
+const blank=()=>({name:'',w:'',h:'',unit:'',q:'1',film:''});
+function key(){
+ const t=new Date(),z=n=>String(n).padStart(2,'0');const b=new Uint32Array(1);crypto.getRandomValues(b);
+ return ''+t.getFullYear()+z(t.getMonth()+1)+z(t.getDate())+'-'+b[0].toString(36).slice(-4).toUpperCase().padStart(4,'0')
+}
+const demo=()=>({items:Desk.parse(Desk.sample,Desk.demoShop),shop:Desk.demoShop,demo:true,key:'示例 037'});
+const fresh=shop=>({shop,items:[blank()],demo:false,key:key()});
+let S=preset?fresh(preset):demo(),active='client',last,exported={},stack=[],editTag='',toastTimer,setupKind,preAction,askYes;
+const card=kind=>kind==='client'?last.quotation:last.production;
+const set=(id,val)=>{$(id).textContent=val};
+function notify(message){clearTimeout(toastTimer);set('toast',message);$('toast').hidden=false;toastTimer=setTimeout(()=>{$('toast').hidden=true},3350)}
+const dialogShow=id=>{if(!$(id).open)$(id).showModal()};
+function confirmDlg(title,message,action,accept='确定'){
+ set('infoTitle',title);set('infoText',message);set('accept',accept);$('fallback').hidden=true;askYes=action;dialogShow('info')
+}
+$('accept').onclick=()=>{$('info').close();if(askYes)askYes()};
+qa('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+for(const x of qa('dialog'))x.addEventListener('click',ev=>{if(ev.target!==x)return;const b=x.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)x.close()});
+function checkpoint(tag=''){
+ if(!tag||tag!==editTag){stack.push(JSON.stringify(S));if(stack.length>30)stack.shift()}
+ editTag=tag;$('undo').disabled=!stack.length
+}
+const anyFill=()=>S.items.some(t=>t.name||t.w||t.h||t.film);
+function overwrite(newS,clear=false){if(clear){stack=[];editTag=''}else checkpoint();S=newS;render()}
+$('undo').onclick=()=>{if(stack.length){S=JSON.parse(stack.pop());render();notify('已撤销上一步')}};
+function render(){
+ editTag='';$('undo').disabled=stack.length===0;
+ const div=$('items');div.replaceChildren();
+ S.items.forEach((r,i)=>{
+   const block=document.createElement('article');block.className='item';
+   block.innerHTML='<div class="line info"><span class="seq"></span><input data-k="name" class="kind" type="text" placeholder="款名或文件简称" autocomplete="off"><span class="shape" aria-hidden="true"><i></i></span><b class="fee"></b><button class="remove">×</button></div>'+
+   '<div class="details"><label>宽<input inputmode="decimal" data-k="w" type="text" placeholder="宽" autocomplete="off"></label><span class="cross">×</span><label>高<input inputmode="decimal" data-k="h" type="text" placeholder="高" autocomplete="off"></label>'+
+   '<label>单位<select data-k="unit"><option value="">待选</option><option value="mm">毫米</option><option value="cm">厘米</option><option value="m">米</option></select></label>'+
+   '<label>张数<input type="text" data-k="q" inputmode="numeric" autocomplete="off"></label>'+
+   '<label>覆膜<select data-k="film"><option value="">待选</option><option>哑膜</option><option>亮膜</option></select></label></div><div class="hint"></div>';
+   const index=i+1;block.querySelector('.seq').textContent=String(index).padStart(2,'0');
+   const del=block.querySelector('.remove');del.setAttribute('aria-label','移除第'+index+'款');del.onclick=()=>{
+     checkpoint();S.items.splice(i,1);if(!S.items.length)S.items.push(blank());render();notify('已移除，可点撤销恢复')
+   };
+   block.querySelectorAll('[data-k]').forEach(el=>{
+     const prop=el.dataset.k;el.value=r[prop];el.setAttribute('aria-label','第'+index+'款'+({name:'款名',w:'宽度',h:'高度',unit:'单位',q:'张数',film:'覆膜'})[prop]);
+     el.oninput=el.onchange=()=>{
+       if(el.value===r[prop])return;
+       checkpoint(i+'-'+prop);r[prop]=el.value;refresh();
+     };
+     el.onblur=()=>{editTag=''};
+     el.onkeydown=e=>{if(e.key==='Enter'&&el.nodeName==='INPUT'&&!e.isComposing){e.preventDefault();const es=qa('#items [data-k]');es[es.indexOf(el)+1]?.focus()}}
+   });
+   div.append(block);
+ });
+ $('heading').textContent=S.demo?'填一遍，出两张单':S.shop.name;
+ set('privacy',S.demo?'录自己的单，请先点右上角「开新单」。':'款名会印在两张单上，请勿写入价格、地址或联系方式。');
+ set('mode',S.demo?'模拟单':'本店开单');$('mode').className='tag'+(S.demo?'':' ready');
+ $('fresh').textContent=S.demo?'开新单':'下一单';
+ $('resetDemo').hidden=!S.demo;$('try').hidden=!S.demo;
+ $('add').disabled=$('copylast').disabled=S.items.length>=8;
+ $('getcopy').textContent=S.demo?'配好本店开单页':'存一份本店开单页';
+ set('how','计价办法 · '+Desk.planNames[S.shop.plan]);
+ set('rules',Desk.planText[S.shop.plan]+' 哑膜 '+Desk.money(S.shop.rates[0])+' 元/㎡，亮膜 '+Desk.money(S.shop.rates[1])+' 元/㎡，均含膜。先按每款张数算出小计，四舍五入到分，再相加。');refresh()
+}
+function freshView(){
+ const ok=!last.invalid,worker=active==='worker',v=ok?card(active):null;
+ qa('.tabs [data-kind]').forEach(el=>{el.classList.toggle('active',el.dataset.kind===active);el.setAttribute('aria-pressed',String(el.dataset.kind===active))});
+ $('actions').hidden=!ok;$('enlarge').hidden=!ok;$('noResult').hidden=ok;
+ if(!ok){$('bare').removeAttribute('src');$('preview').removeAttribute('src');$('pimage').removeAttribute('src');$('big').removeAttribute('src');set('noResult','先核对第 '+(last.rows.findIndex(x=>x.bad)+1)+' 款。确认无误再出单。');set('advice','缺尺寸、单位或工艺时，两张单都会暂停生成。');return}
+ const url=getImage(active);$('preview').src=url;$('pimage').src=url;$('preview').alt=worker?'师傅制作单预览':'客户报价单预览';
+ set('advice',worker?'制作单不显示报价。发出前请核对款名和版本号。':'单图给客户核价。点图可放大，单价含所选覆膜。');
+ qa('button[data-do="save"]').forEach(b=>{b.className=worker?'actionOrange':'actionBlue';b.textContent=worker?'保存制作图':'保存报价图'});
+ if($('sheet').open){$('big').src=url}
+}
+function refresh(){
+ exported={};last=Desk.compile(S.items,S.shop,S.key,S.demo);
+ qa('.item').forEach((el,i)=>{
+   let r=last.rows[i],out=el.querySelector('.hint'),raw=S.items[i];let untouch=!raw.name&&!raw.w&&!raw.h&&!raw.film&&raw.q==='1';
+   out.classList.toggle('bad',!!r.bad&&!untouch);
+   let f=el.querySelector('.fee'),s=el.querySelector('.shape i');
+   f.textContent=r.bad?'—':'¥'+Desk.money(r.subtotal,true);
+   s.hidden=!!r.bad;
+   if(r.bad){out.textContent=untouch?'再选单位和膜型。款名会印在两张单上。':r.bad}
+   else{let scale=24/Math.max(r.w,r.h);s.style.cssText='width:'+Math.max(3,scale*r.w)+'px;height:'+Math.max(3,scale*r.h)+'px';
+     out.textContent='实做 '+Desk.area(r.actual)+' ㎡　计费 '+Desk.area(r.billed)+' ㎡ × '+Desk.money(r.rate)+' 元/㎡'
+   }
+ });
+ const demo2=S.demo&&S.items.length===3&&S.items[0].unit==='cm'&&S.items[0].w==='60'&&['80','90'].includes(S.items[0].h);
+ const back=demo2&&S.items[0].h==='90';
+ $('try').hidden=!demo2||last.invalid;
+ $('try').classList.toggle('back',back);set('try',back?'试改回 80 厘米':'试改海报高度  80 → 90 厘米');
+ const sampleOnly=S.demo&&JSON.stringify(S.items)===JSON.stringify(demo().items.map((x,i)=>i===0&&back?{...x,h:'90'}:x));
+ set('shopline',!S.demo?'哑膜 '+Desk.money(S.shop.rates[0])+' 元/㎡，亮膜 '+Desk.money(S.shop.rates[1])+' 元/㎡ · '+Desk.planNames[S.shop.plan]:(back&&sampleOnly?'第一款每张从 0.48 ㎡ 变成 0.54 ㎡，跨档后两张合计多 40 元。':'蓝单给客户核价，橙单给师傅制作。店规和价格均为演示。'));
+ $('try').hidden=!sampleOnly||last.invalid;
+ set('heading',S.demo?(sampleOnly?'改一次尺寸，两张单都更新':'填一遍，出两张单'):S.shop.name);
+ if(sampleOnly)set('shopline',back?'每张从 0.48 到 0.54 ㎡，两张共多 40 元。':'两张海报加高 10 厘米，试试报价怎么变。');
+ set('summary',last.invalid?S.items.length+' 款待核':S.items.length+' 款 · '+last.qty+' 张');
+ set('total',last.invalid?'待填写':'¥'+Desk.money(last.total));
+ set('cut',last.invalid?'待填写':S.items.length+' 款 '+last.qty+' 张');
+ set('ctext',last.invalid?'请补全明细':'计费 '+Desk.area(last.billed)+' ㎡');
+ set('wtext',last.invalid?'补齐后可看':'实做 '+Desk.area(last.actual)+' ㎡');
+ const face=$('cut');face.classList.toggle('measure',sampleOnly&&!last.invalid);
+ if(sampleOnly&&!last.invalid){const row=last.production.rows[0];set('cut',row.w+' × '+row.h);set('wtext','海报 · 毫米 · '+row.n+'张'+row.film);set('ctext',back?'改前 128 元 · 共 4 张':'整单合计 · 共 4 张')}
+ set('version',last.code||S.key);
+ freshView();
+}
+function getImage(kind){if(!exported[kind])exported[kind]=slip(card(kind));return exported[kind]}
+function showSlip(kind,open){
+ if(last.invalid){const i=last.rows.findIndex(x=>x.bad);notify('第 '+(i+1)+' 款 · '+last.rows[i].bad);qa('.item')[i]?.scrollIntoView({block:'center',behavior:'smooth'});return}
+ active=kind;freshView();
+ if(open){
+   set('stitle',kind==='client'?'给客户 · 报价单':'给师傅 · 制作单');$('big').src=getImage(kind);
+   document.querySelector('[data-do=capture]').className='mobileonly '+(kind==='client'?'actionBlue':'actionOrange');
+   $('sendpic').textContent=canShareCard(kind)?'分享图片':'复制图片';
+   $('sendpic').style.setProperty('display',canShareCard(kind)||canCopyPNG()?'block':'none','important');
+   set('snote',isMobile()?'全屏后用手机截屏，轻点图片返回。':'发出前请核对收件人和单号。');dialogShow('sheet');$('sheet').scrollTop=0
+ }
+}
+qa('[data-kind]').forEach(b=>b.onclick=()=>showSlip(b.dataset.kind,isMobile()||active===b.dataset.kind));
+$('enlarge').onclick=()=>showSlip(active,true);
+$('try').onclick=()=>{
+ checkpoint();const first=S.items[0];first.h=first.h==='80'?'90':'80';render();
+ const h=document.querySelector('[data-k=h]');h.classList.add('changed');setTimeout(()=>h.classList.remove('changed'),1600)
+};
+function append(copy){
+ if(S.items.length>=8){notify('每单最多 8 款。');return}
+ checkpoint();const next=copy?{...S.items.at(-1),name:''}:blank();S.items.push(next);render();
+ const el=qa('.item').at(-1);el.scrollIntoView({block:'center'});el.querySelector('.kind').focus({preventScroll:true});
+}
+$('add').onclick=()=>append(false);$('copylast').onclick=()=>append(true);
+$('resetDemo').onclick=()=>{overwrite(demo());notify('已还原模拟单，可点撤销返回')};
+$('paste').onclick=()=>{set('pasteError','');$('list').value='';set('pasteTitle',S.demo?'模拟粘贴 · 开新单前会清空':'粘贴清单');dialogShow('pasteDlg')};
+$('tryText').onclick=()=>{$('list').value=Desk.sample;set('pasteError','')};
+$('pasteDlg').addEventListener('close',()=>{$('list').value='';set('pasteError','')});
+$('importLines').onclick=()=>{
+ try{
+  const lines=Desk.parse($('list').value,S.shop);$('pasteDlg').close();checkpoint();S.items=lines;render();notify('已录入 '+lines.length+' 款。可撤销。'+(S.demo?'当前为模拟单。':''))
+ }catch(e){set('pasteError',e.message)}
+};
+function startFresh(s){
+ overwrite(fresh(s),true);active='client';freshView();window.scrollTo(0,0);notify('已开空白单，店价已套用')
+}
+function startSetup(download=false){
+ const first=S.demo;set('setupTitle',download?'保存本店专用开单页':first?'配好店价，开第一单':'店名与价格');
+ set('setupHint',first?'先选本店计价方式。开新单后清空模拟明细，不保留旧图。':'改价会更新本单两张图。要下次打开沿用，请下载本店开单页。');
+ $('store').value=first?'':S.shop.name;
+ $('matte').value=first?'':Desk.money(S.shop.rates[0],true);$('gloss').value=first?'':Desk.money(S.shop.rates[1],true);
+ $('plan').value=first?'':S.shop.plan;
+ $('confirmrates').checked=false;$('confirmline').querySelector('span').textContent=first?'我核过计价方式和含膜售价。开始新单将清空模拟明细。':'我核过店名、含膜售价和单张计价方式。';
+ set('shopError','');set('okShop',first?'用本店价格开新单':'按新店价重算本单');
+ $('okShop').hidden=download;$('cleanCopy').className='primary '+(download?'ink':'solid');
+ updatePlan();dialogShow('setup');$('setup').scrollTop=0;
+}
+function updatePlan(){
+ const plan=$('plan').value;
+ if(!plan){set('planEx','先选一种。例子会显示两张小海报该按多大面积收钱。');return}
+ set('planEx',Desk.planText[plan]+' 例：60 × 80 厘米做 2 张，按 '+Desk.area(Desk.charged(480000,plan)*2)+' ㎡ 收。');
+}
+$('plan').onchange=updatePlan;
+$('setup').oninput=ev=>{if(ev.target.id!=='confirmrates')$('confirmrates').checked=false;set('shopError','')};
+$('fresh').onclick=()=>{if(S.demo)startSetup();else if(anyFill())confirmDlg('开下一单？','当前内容会清空。请先把还需要的单据存下来。店名和价格保留。',()=>startFresh(S.shop),'清空并开新单');else notify('当前是空白单，可直接填写。')};
+$('settings').onclick=()=>startSetup(false);$('getcopy').onclick=()=>startSetup(true);
+function download(url,name){
+ const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove()
+}
+$('guide').onclick=()=>{
+ const text=['双联开单 1.0',location.protocol==='https:'?'网页打开':location.protocol==='file:'?'本地文件':'其他入口',isMobile()?'窄屏':'宽屏',navigator.clipboard?.writeText?'可尝试复制':'请手动复制',document.fullscreenEnabled?'支持全屏':'用普通截屏',('download' in document.createElement('a'))?'浏览器有下载接口':'请换浏览器下载'].join(' · ');
+ set('blankDemo','下载通用版，留着离线用');set('statusMsg',text);set('copyStatus','复制上面的内容');dialogShow('assist');$('assist').scrollTop=0
+};
+$('copyStatus').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('statusMsg').textContent);set('copyStatus','已复制')}
+ catch{const range=document.createRange();range.selectNodeContents($('statusMsg'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);set('copyStatus','请手动复制选中的文字')}
+};
+$('blankDemo').onclick=()=>{
+ const marker='id="preconfigured">'+saved+'<';
+ if(!source.includes(marker)){set('blankDemo','无法生成，请用原版网页');return}
+ const page=source.replace(marker,'id="preconfigured">null<');
+ const url=URL.createObjectURL(new Blob([page],{type:'text/html;charset=UTF-8'}));
+ download(url,'双联开单-通用版.html');setTimeout(()=>URL.revokeObjectURL(url),90000);set('blankDemo','已请求下载，查看浏览器下载列表')
+};
+function apply(downloadOnly){
+ try{
+  let conf=Desk.checkShop($('store').value,$('matte').value,$('gloss').value,$('plan').value);
+  if(!$('confirmrates').checked)throw Error('请核对价格和计价方式，勾选后再继续。');
+  if(downloadOnly){
+    const mark='id="preconfigured">'+saved+'<';
+    if(!source.includes(mark))throw Error('不能生成开单页，请在电脑浏览器打开原文件。');
+    const body=source.replace(mark,'id="preconfigured">'+JSON.stringify(conf).replaceAll('<','\\u003c')+'<');
+    const href=URL.createObjectURL(new Blob([body],{type:'text/html;charset=UTF-8'}));
+    download(href,conf.name+'-双联开单.html');setTimeout(()=>URL.revokeObjectURL(href),90000);
+    $('setup').close();notify('已发起下载。打开下载的开单页即可用本店价格，当前页未改动。')
+  }else{
+    $('setup').close();if(S.demo){startFresh(conf)}else{checkpoint();S.shop=conf;render();notify('本页已重算，保存新版开单页可长期沿用')}
+  }
+ }catch(e){set('shopError',e.message);$('shopError').scrollIntoView({block:'nearest'})}
+}
+$('okShop').onclick=()=>apply(false);$('cleanCopy').onclick=()=>apply(true);
+function say(msg){if($('sheet').open)set('snote',msg);else notify(msg)}
+function imageBlob(url){const str=atob(url.slice(url.indexOf(',')+1));const a=new Uint8Array(str.length);for(let i=0;i<str.length;i++)a[i]=str.charCodeAt(i);return new Blob([a],{type:'image/png'})}
+function canCopyPNG(){return !!(window.ClipboardItem&&navigator.clipboard?.write)}
+function sharingFile(kind){return new File([imageBlob(getImage(kind))],(kind==='client'?'报价单':'制作单')+'-'+S.key+'.png',{type:'image/png'})}
+function canShareCard(kind){try{return !!(navigator.share&&navigator.canShare?.({files:[sharingFile(kind)]}))}catch{return false}}
+let shottimer,wasFull=false,openShot=false;
+function full(url){
+  $('bare').src=url;$('howshot').hidden=false;$('hold').showModal();$('hold').scrollTop=0;openShot=true;
+  set('howshot','提示消失后截屏，轻点图片返回'+($('bare').scrollHeight>innerHeight?'\n多款请用长截屏或复制文字':''));
+  clearTimeout(shottimer);shottimer=setTimeout(()=>$('howshot').hidden=true,1450)
+}
+function backFromCapture(){if(!openShot)return;openShot=false;$('hold').close();if(wasFull&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});wasFull=false}
+$('hold').onclick=backFromCapture;$('hold').addEventListener('cancel',backFromCapture);
+$('hold').addEventListener('close',()=>{$('bare').removeAttribute('src')});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&wasFull)backFromCapture()});
+async function sendPart(which){
+ if(last.invalid){notify('请先补全当前明细');return}
+ const v=card(active),url=getImage(active),title=active==='client'?'客户报价单':'师傅制作单';
+ if(which==='text'){
+   const txt=Desk.asText(v);
+   try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(txt);say('已复制'+title+'文字，粘贴前请确认对象。')}
+   catch{confirmDlg('复制'+title,'当前浏览器不支持直接复制，可选中下方文字手动复制。',()=>{},'关闭');
+     $('fallback').hidden=false;$('fallback').value=txt;$('fallback').focus();$('fallback').select()
+   }
+ }else if(which==='pic'){
+   try{
+    if(canShareCard(active))await navigator.share({files:[sharingFile(active)]});
+    else if(canCopyPNG()){await navigator.clipboard.write([new ClipboardItem({'image/png':imageBlob(url)})]);say('浏览器已复制图片。若粘贴无图，请用全屏截单。')}
+    else full(url);
+   }catch(e){if(e.name!=='AbortError')say('浏览器不支持图片分享，可用右边的全屏截单。')}
+ }else if(which==='capture'){
+   if(document.documentElement.requestFullscreen&&document.fullscreenEnabled&&!document.fullscreenElement){
+    try{await document.documentElement.requestFullscreen();wasFull=!!document.fullscreenElement}catch{}
+   }
+   full(url);
+ }else if(which==='save'){
+   download(url,(v.demo?'模拟-':'')+title+'-'+v.code.replaceAll(' · ','-')+'.png');
+   say('已发起保存'+title+'。若未下载，放大后长按图片。')
+ }else if(which==='print'){
+  const was=$('sheet').open;if(was)$('sheet').close();$('pimage').src=url;
+  try{await $('pimage').decode();window.print()}catch{notify('请先保存图片后再打印')}
+ }
+}
+qa('[data-do]').forEach(b=>b.onclick=()=>sendPart(b.dataset.do));
+$('sheet').addEventListener('close',()=>{$('big').removeAttribute('src')});
+$('info').addEventListener('close',()=>{$('fallback').value=''});
+render();
+if(presetBad)confirmDlg('店价设置不完整','已退回模拟单，不能用作本店报价。请重新填写价格。',()=>startSetup(),'重填店价');
+});
+
+
+</script>
+</body>
+</html>
